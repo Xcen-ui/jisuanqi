@@ -38,6 +38,18 @@
   }
   .app{max-width:1260px;margin:0 auto;padding:20px 18px 56px;}
 
+  /* ---------- 返回工具箱 ---------- */
+  .back-home{
+    display:inline-flex;align-items:center;gap:5px;
+    height:34px;padding:0 13px;margin-bottom:14px;
+    border-radius:10px;
+    background:#fff;border:1px solid var(--line-2);color:#475467;
+    font-size:12.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 1px 2px rgba(16,24,40,.05);
+    transition:all .16s;font-family:inherit;
+  }
+  .back-home:hover{background:#f6f7fb;border-color:#cfd6e4;color:#101828;}
+
   /* ---------- 顶栏 ---------- */
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap;}
   .brand{display:flex;align-items:center;gap:12px;}
@@ -348,6 +360,8 @@
 <body>
 
 <div class="app">
+  <a href="index.html" class="back-home">← 返回工具箱</a>
+
   <header class="topbar">
     <div class="brand">
       <div class="logo">16</div>
