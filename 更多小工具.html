@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>更多小工具 · 利润计算工具箱</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --text:#101828;
+    --muted:#667085;
+    --line:#eaecf3;
+    --line-2:#e3e7ef;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    min-height:100vh;
+    color:var(--text);
+    background:
+      radial-gradient(900px 380px at 6% -8%, #e6f7ef 0%, transparent 58%),
+      radial-gradient(860px 360px at 100% -6%, #e4ecff 0%, transparent 56%),
+      var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+  }
+  .app{max-width:1180px;margin:0 auto;padding:34px 18px 54px;}
+
+  /* 返回工具箱 */
+  .back-home{
+    display:inline-flex;align-items:center;gap:5px;
+    height:34px;padding:0 13px;margin-bottom:18px;
+    border-radius:10px;
+    background:#fff;border:1px solid var(--line-2);color:#475467;
+    font-size:12.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 1px 2px rgba(16,24,40,.05);
+    transition:all .16s;font-family:inherit;
+  }
+  .back-home:hover{background:#f6f7fb;border-color:#cfd6e4;color:#101828;}
+
+  .page-head{text-align:center;margin-bottom:24px;}
+  .page-head h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.8px;}
+  .page-head p{margin:7px 0 0;font-size:13px;color:var(--muted);}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:15px;
+    align-items:start;
+  }
+
+  .tool-card{
+    --c1:#ff9248;
+    --c2:#ff6a00;
+    --soft:#fff4ec;
+    --ink:#c2410c;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:17px;
+    padding:18px 18px 16px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 24px -20px rgba(16,24,40,.25);
+    position:relative;
+    overflow:hidden;
+    transition:box-shadow .2s, transform .2s, border-color .2s;
+  }
+  .tool-card:hover{
+    transform:translateY(-3px);
+    border-color:#dfe4ef;
+    box-shadow:0 2px 4px rgba(16,24,40,.05), 0 22px 38px -24px rgba(16,24,40,.3);
+  }
+  .tool-card::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,var(--c1),var(--c2));
+  }
+  .tool-card:nth-child(1){--c1:#ff9248;--c2:#ff6a00;--soft:#fff4ec;--ink:#c2410c;}
+  .tool-card:nth-child(2){--c1:#7c93fb;--c2:#4f6ef7;--soft:#eef1fe;--ink:#3145b8;}
+  .tool-card:nth-child(3){--c1:#34d399;--c2:#0f9d6e;--soft:#e8f7f0;--ink:#0a6e4d;}
+  .tool-card:nth-child(4){--c1:#f5b85c;--c2:#d99018;--soft:#fff6e5;--ink:#8a5a00;}
+
+  .tc-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .tc-icon{
+    width:38px;height:38px;flex:none;border-radius:11px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+    color:#fff;font-weight:800;font-size:15px;
+    box-shadow:0 9px 18px -9px var(--c2);
+  }
+  .tc-head h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.3px;}
+  .tc-head p{margin:2px 0 0;font-size:11.5px;color:var(--muted);}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 11px;}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+  .field.wide{grid-column:span 2;}
+  .field label{
+    font-size:11.5px;font-weight:700;color:#667085;padding-left:1px;
+    display:flex;justify-content:space-between;gap:6px;
+  }
+  .field label span{font-weight:600;color:#a9b1c0;font-size:10.5px;}
+  .field input,.field select{
+    width:100%;height:35px;border:1px solid var(--line-2);border-radius:9px;
+    padding:0 10px;font-size:13px;color:var(--text);background:#fbfcfe;
+    outline:none;font-family:inherit;
+    transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  .field input:focus,.field select:focus{
+    border-color:var(--c2);background:#fff;
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--c2) 16%, transparent);
+  }
+  .field select{
+    cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b93a3' d='M6 8.5 1.8 4.3l.9-.9L6 6.7l3.3-3.3.9.9z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 9px center;
+    padding-right:26px;
+  }
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  input[type=number]{-moz-appearance:textfield;}
+
+  .result{
+    margin-top:13px;padding:11px 12px;border-radius:11px;
+    background:var(--soft);border:1px solid color-mix(in srgb, var(--c2) 18%, #fff);
+  }
+  .res-row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:5px 0;border-bottom:1px dashed color-mix(in srgb, var(--c2) 16%, #fff);
+    font-size:12px;color:#5b6472;
+  }
+  .res-row:last-child{border-bottom:0;padding-bottom:0;}
+  .res-row b{font-size:13.5px;font-weight:800;color:#1d2939;white-space:nowrap;}
+  .res-row b.pos{color:#079455;}
+  .res-row b.neg{color:#e5484d;}
+  .res-note{
+    margin-top:8px;padding-top:7px;
+    border-top:1px dashed color-mix(in srgb, var(--c2) 16%, #fff);
+    font-size:10.5px;line-height:1.6;color:#98a2b3;
+  }
+
+  @media (max-width:640px){
+    .app{padding:24px 13px 40px;}
+    .page-head h1{font-size:22px;}
+    .grid{grid-template-columns:1fr;}
+    .tool-card{padding:16px 15px 14px;}
+    .fields{grid-template-columns:1fr 1fr;gap:9px;}
+    .field.wide{grid-column:span 2;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <a href="index.html" class="back-home">← 返回工具箱</a>
+
+  <header class="page-head">
+    <h1>更多小工具</h1>
+    <p>售价反推 · 广告 ROI · 满减折扣 · 汇率换算</p>
+  </header>
+
+  <main class="grid">
+
+    <!-- 1. 售价反推 -->
+    <section class="tool-card">
+      <div class="tc-head">
+        <span class="tc-icon">¥</span>
+        <div>
+          <h2>售价反推</h2>
+          <p>按目标利润率倒推售价</p>
+        </div>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label>成本 / 件</label>
+          <input type="number" id="prCost" step="0.01" min="0" value="30">
+        </div>
+        <div class="field">
+          <label>运费 / 单</label>
+          <input type="number" id="prShip" step="0.01" min="0" value="5">
+        </div>
+        <div class="field">
+          <label>扣点率 <span>%</span></label>
+          <input type="number" id="prFee" step="0.1" min="0" value="0.6">
+        </div>
+        <div class="field">
+          <label>税点 <span>%</span></label>
+          <input type="number" id="prTax" step="0.1" min="0" value="0">
+        </div>
+        <div class="field wide">
+          <label>目标利润率 <span>按售价计算 %</span></label>
+          <input type="number" id="prTarget" step="0.1" min="0" value="20">
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="res-row"><span>保本售价</span><b id="prBreakEven">—</b></div>
+        <div class="res-row"><span>目标售价</span><b id="prTargetPrice" class="pos">—</b></div>
+        <div class="res-row"><span>目标售价单件利润</span><b id="prProfit">—</b></div>
+        <div class="res-note">公式：售价 =（成本 + 运费）÷（1 − 扣点率 − 税率 − 目标利润率）</div>
+      </div>
+    </section>
+
+    <!-- 2. 广告 ROI / ACOS -->
+    <section class="tool-card">
+      <div class="tc-head">
+        <span class="tc-icon">Ad</span>
+        <div>
+          <h2>广告 ROI / ACOS</h2>
+          <p>广告花费与利润关系</p>
+        </div>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label>广告花费</label>
+          <input type="number" id="adSpend" step="0.01" min="0" value="100">
+        </div>
+        <div class="field">
+          <label>广告销售额</label>
+          <input type="number" id="adSales" step="0.01" min="0" value="500">
+        </div>
+        <div class="field">
+          <label>总销售额</label>
+          <input type="number" id="adTotal" step="0.01" min="0" value="1000">
+        </div>
+        <div class="field">
+          <label>毛利率 <span>%</span></label>
+          <input type="number" id="adMargin" step="0.1" min="0" max="100" value="35">
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="res-row"><span>ACOS</span><b id="adAcos">—</b></div>
+        <div class="res-row"><span>ROI</span><b id="adRoi">—</b></div>
+        <div class="res-row"><span>广告后利润</span><b id="adProfit">—</b></div>
+        <div class="res-row"><span>保本 ACOS</span><b id="adBreakAcos">—</b></div>
+        <div class="res-note">ACOS = 广告花费 ÷ 广告销售额；ROI = 广告销售额 ÷ 广告花费；广告后利润 = 总销售额 × 毛利率 − 广告花费。</div>
+      </div>
+    </section>
+
+    <!-- 3. 满减 / 折扣 -->
+    <section class="tool-card">
+      <div class="tc-head">
+        <span class="tc-icon">%</span>
+        <div>
+          <h2>满减 / 折扣</h2>
+          <p>算清实付与总优惠</p>
+        </div>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label>原价 / 件</label>
+          <input type="number" id="dcPrice" step="0.01" min="0" value="99">
+        </div>
+        <div class="field">
+          <label>数量</label>
+          <input type="number" id="dcQty" step="1" min="1" value="2">
+        </div>
+        <div class="field">
+          <label>折扣率 <span>%</span></label>
+          <input type="number" id="dcDiscount" step="0.1" min="0" max="100" value="10">
+        </div>
+        <div class="field">
+          <label>运费</label>
+          <input type="number" id="dcShip" step="0.01" min="0" value="0">
+        </div>
+        <div class="field">
+          <label>满减门槛</label>
+          <input type="number" id="dcThreshold" step="0.01" min="0" value="200">
+        </div>
+        <div class="field">
+          <label>满减金额</label>
+          <input type="number" id="dcReduce" step="0.01" min="0" value="20">
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="res-row"><span>商品原总价</span><b id="dcSubtotal">—</b></div>
+        <div class="res-row"><span>折扣后</span><b id="dcAfterDiscount">—</b></div>
+        <div class="res-row"><span>满减后</span><b id="dcAfterFull">—</b></div>
+        <div class="res-row"><span>实付金额</span><b id="dcPay" class="pos">—</b></div>
+        <div class="res-row"><span>总优惠</span><b id="dcSave">—</b></div>
+        <div class="res-note">先算折扣，再判断是否满足满减门槛；满减只减一次。</div>
+      </div>
+    </section>
+
+    <!-- 4. 汇率换算 -->
+    <section class="tool-card">
+      <div class="tc-head">
+        <span class="tc-icon">Fx</span>
+        <div>
+          <h2>汇率换算</h2>
+          <p>常用币种参考汇率，可手动改</p>
+        </div>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label>金额</label>
+          <input type="number" id="fxAmount" step="0.01" min="0" value="100">
+        </div>
+        <div class="field">
+          <label>源币种</label>
+          <select id="fxFrom">
+            <option value="USD">美元 USD</option>
+            <option value="CNY">人民币 CNY</option>
+            <option value="EUR">欧元 EUR</option>
+            <option value="GBP">英镑 GBP</option>
+            <option value="JPY">日元 JPY</option>
+            <option value="HKD">港币 HKD</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>目标币种</label>
+          <select id="fxTo">
+            <option value="CNY">人民币 CNY</option>
+            <option value="USD">美元 USD</option>
+            <option value="EUR">欧元 EUR</option>
+            <option value="GBP">英镑 GBP</option>
+            <option value="JPY">日元 JPY</option>
+            <option value="HKD">港币 HKD</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>汇率 <span>1 源币 = ? 目标币</span></label>
+          <input type="number" id="fxRate" step="0.0001" min="0" value="7.2">
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="res-row"><span>换算结果</span><b id="fxResult" class="pos">—</b></div>
+        <div class="res-row"><span>当前汇率</span><b id="fxRateShow">—</b></div>
+        <div class="res-note">选择币种会自动填入参考汇率，也可手动修改汇率后实时计算。</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var num = function(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; };
+  var money = function(n){
+    if (!isFinite(n)) return "—";
+    return "¥" + n.toLocaleString("zh-CN", {minimumFractionDigits:2, maximumFractionDigits:2});
+  };
+  var pct = function(n){
+    if (!isFinite(n)) return "—";
+    return (n * 100).toFixed(2) + "%";
+  };
+
+  /* 1. 售价反推 */
+  function calcPricing(){
+    var cost = num($("prCost").value);
+    var ship = num($("prShip").value);
+    var fee = num($("prFee").value) / 100;
+    var tax = num($("prTax").value) / 100;
+    var target = num($("prTarget").value) / 100;
+
+    var baseDenom = 1 - fee - tax;
+    var breakEven = baseDenom > 0 ? (cost + ship) / baseDenom : NaN;
+
+    var targetDenom = baseDenom - target;
+    var targetPrice = targetDenom > 0 ? (cost + ship) / targetDenom : NaN;
+
+    var profit = isFinite(targetPrice)
+      ? targetPrice * (1 - fee - tax) - cost - ship
+      : NaN;
+
+    $("prBreakEven").textContent = money(breakEven);
+    $("prTargetPrice").textContent = money(targetPrice);
+    $("prProfit").textContent = money(profit);
+    $("prProfit").className = profit >= 0 ? "pos" : "neg";
+  }
+
+  /* 2. 广告 ROI / ACOS */
+  function calcAd(){
+    var spend = num($("adSpend").value);
+    var adSales = num($("adSales").value);
+    var total = num($("adTotal").value);
+    var margin = num($("adMargin").value) / 100;
+
+    var acos = adSales > 0 ? spend / adSales : NaN;
+    var roi = spend > 0 ? adSales / spend : NaN;
+    var profit = total * margin - spend;
+
+    $("adAcos").textContent = pct(acos);
+    $("adRoi").textContent = isFinite(roi) ? roi.toFixed(2) : "—";
+    $("adProfit").textContent = money(profit);
+    $("adProfit").className = profit >= 0 ? "pos" : "neg";
+    $("adBreakAcos").textContent = pct(margin);
+  }
+
+  /* 3. 满减 / 折扣 */
+  function calcDiscount(){
+    var price = num($("dcPrice").value);
+    var qty = Math.max(1, parseInt($("dcQty").value, 10) || 1);
+    var discount = num($("dcDiscount").value) / 100;
+    var ship = num($("dcShip").value);
+    var threshold = num($("dcThreshold").value);
+    var reduce = num($("dcReduce").value);
+
+    var subtotal = price * qty;
+    var afterDiscount = subtotal * (1 - discount);
+    var afterFull = afterDiscount >= threshold ? afterDiscount - reduce : afterDiscount;
+    var pay = afterFull + ship;
+    var save = subtotal - afterFull;
+
+    $("dcSubtotal").textContent = money(subtotal);
+    $("dcAfterDiscount").textContent = money(afterDiscount);
+    $("dcAfterFull").textContent = money(afterFull);
+    $("dcPay").textContent = money(pay);
+    $("dcSave").textContent = money(save);
+  }
+
+  /* 4. 汇率换算 */
+  var CNY_PER = {
+    CNY: 1,
+    USD: 7.2,
+    EUR: 7.8,
+    GBP: 9.1,
+    JPY: 0.048,
+    HKD: 0.92
+  };
+
+  function fillFxRate(){
+    var from = $("fxFrom").value;
+    var to = $("fxTo").value;
+    var rate = CNY_PER[from] / CNY_PER[to];
+    $("fxRate").value = rate.toFixed(4);
+    calcFx();
+  }
+
+  function calcFx(){
+    var amount = num($("fxAmount").value);
+    var rate = num($("fxRate").value);
+    var from = $("fxFrom").value;
+    var to = $("fxTo").value;
+    var result = amount * rate;
+
+    $("fxResult").textContent =
+      result.toLocaleString("zh-CN", {minimumFractionDigits:2, maximumFractionDigits:2}) +
+      " " + to;
+    $("fxRateShow").textContent = "1 " + from + " = " + rate + " " + to;
+  }
+
+  /* 绑定 */
+  var bind = function(ids, fn){
+    ids.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener("input", fn);
+      el.addEventListener("change", fn);
+    });
+  };
+
+  bind(["prCost","prShip","prFee","prTax","prTarget"], calcPricing);
+  bind(["adSpend","adSales","adTotal","adMargin"], calcAd);
+  bind(["dcPrice","dcQty","dcDiscount","dcShip","dcThreshold","dcReduce"], calcDiscount);
+  bind(["fxAmount","fxRate"], calcFx);
+
+  $("fxFrom").addEventListener("change", fillFxRate);
+  $("fxTo").addEventListener("change", fillFxRate);
+
+  calcPricing();
+  calcAd();
+  calcDiscount();
+  fillFxRate();
+})();
+</script>
+</body>
+</html>
