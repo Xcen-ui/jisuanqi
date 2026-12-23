@@ -27,7 +27,6 @@
   }
   .app{max-width:960px;margin:0 auto;padding:46px 18px 44px;}
 
-  /* ---------- 头部 ---------- */
   .hero{text-align:center;margin-bottom:30px;}
   .badge{
     display:inline-block;
@@ -35,12 +34,9 @@
     color:#c2410c;background:#fff4ec;border:1px solid #ffe0c7;
     padding:4px 12px;border-radius:999px;margin-bottom:14px;
   }
-  .hero h1{
-    margin:0;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.2;
-  }
+  .hero h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.2;}
   .hero-sub{margin:9px 0 0;font-size:13.5px;color:var(--muted);}
 
-  /* ---------- 卡片网格 ---------- */
   .tools{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
@@ -63,6 +59,7 @@
   }
   .tool:nth-of-type(1){animation-delay:.06s;}
   .tool:nth-of-type(2){animation-delay:.15s;}
+  .tool:nth-of-type(3){animation-delay:.24s;}
   @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
 
   .tool > *{position:relative;z-index:1;}
@@ -86,11 +83,10 @@
   .tool:hover::after{opacity:.9;}
   .tool:focus-visible{outline:2px solid var(--c2);outline-offset:3px;}
 
-  /* 主题色 */
   .tool--1688{--c1:#ff9248;--c2:#ff6a00;--soft:#fff4ec;--ink:#c2410c;--glow:rgba(255,106,0,.32);}
   .tool--cross{--c1:#7c93fb;--c2:#4f6ef7;--soft:#eef1fe;--ink:#3145b8;--glow:rgba(79,110,247,.30);}
+  .tool--more{--c1:#34d399;--c2:#0f9d6e;--soft:#e8f7f0;--ink:#0a6e4d;--glow:rgba(15,157,110,.28);}
 
-  /* 卡片头部 */
   .tool-head{display:flex;align-items:center;gap:13px;}
   .tool-icon{
     width:46px;height:46px;flex:none;border-radius:14px;
@@ -100,6 +96,7 @@
   }
   .tool--1688 .tool-icon{box-shadow:0 10px 22px -9px rgba(255,106,0,.65);}
   .tool--cross .tool-icon{box-shadow:0 10px 22px -9px rgba(79,110,247,.6);}
+  .tool--more .tool-icon{box-shadow:0 10px 22px -9px rgba(15,157,110,.6);}
 
   .tool-title{min-width:0;}
   .tool-title h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.4px;}
@@ -111,10 +108,8 @@
   }
   .tool:hover .arrow{color:var(--ink);transform:translateX(4px);}
 
-  /* 描述 */
   .tool-desc{margin:0;font-size:13px;line-height:1.68;color:#5b6472;}
 
-  /* 标签 */
   .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;}
   .tags li{
     font-size:11.5px;font-weight:700;color:var(--ink);
@@ -122,7 +117,6 @@
     padding:3.5px 10px;border-radius:999px;white-space:nowrap;
   }
 
-  /* 按钮 */
   .cta{
     margin-top:auto;
     display:flex;align-items:center;justify-content:center;gap:6px;
@@ -133,13 +127,12 @@
   }
   .tool--1688 .cta{box-shadow:0 12px 22px -14px rgba(255,106,0,.95);}
   .tool--cross .cta{box-shadow:0 12px 22px -14px rgba(79,110,247,.95);}
+  .tool--more .cta{box-shadow:0 12px 22px -14px rgba(15,157,110,.95);}
   .tool:hover .cta{filter:brightness(1.05);}
 
-  /* ---------- 页脚 ---------- */
   .foot{margin-top:26px;text-align:center;}
   .foot p{margin:0;font-size:12px;color:#98a2b3;line-height:1.7;}
 
-  /* ---------- 移动端 ---------- */
   @media (max-width:640px){
     .app{padding:32px 14px 36px;}
     .hero h1{font-size:24px;}
@@ -158,7 +151,7 @@
   <header class="hero">
     <span class="badge">电商 · 跨境 · 利润核算</span>
     <h1>利润计算工具箱</h1>
-    <p class="hero-sub">两个专用计算器，选一个开始算账</p>
+    <p class="hero-sub">三个专用计算器，选一个开始算账</p>
   </header>
 
   <main class="tools">
@@ -211,10 +204,33 @@
       <span class="cta">进入跨境计算器</span>
     </a>
 
+    <!-- 更多小工具 -->
+    <a class="tool tool--more" href="更多小工具.html">
+      <div class="tool-head">
+        <span class="tool-icon">＋</span>
+        <div class="tool-title">
+          <h2>更多小工具</h2>
+          <p>售价反推 · 广告 ROI · 满减 · 汇率</p>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+      <p class="tool-desc">
+        售价反推、广告 ACOS/ROI、满减折扣、汇率换算，
+        常用算账工具集中在一页。
+      </p>
+      <ul class="tags">
+        <li>售价反推</li>
+        <li>广告 ROI</li>
+        <li>满减折扣</li>
+        <li>汇率换算</li>
+      </ul>
+      <span class="cta">进入更多小工具</span>
+    </a>
+
   </main>
 
   <footer class="foot">
-    <p>提示：请把本页与两个计算器文件放在同一文件夹，点击卡片即可跳转。</p>
+    <p>提示：请把本页与三个子页面放在同一文件夹，点击卡片即可跳转。</p>
   </footer>
 
 </div>
