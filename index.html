@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>利润计算工具箱</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --text:#101828;
+    --muted:#667085;
+    --line:#eaecf3;
+    --line-2:#e3e7ef;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    min-height:100vh;
+    color:var(--text);
+    background:
+      radial-gradient(900px 380px at 6% -8%, #ffe8d5 0%, transparent 58%),
+      radial-gradient(860px 360px at 100% -6%, #e4ecff 0%, transparent 56%),
+      var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+  }
+  .app{max-width:960px;margin:0 auto;padding:46px 18px 44px;}
+
+  /* ---------- 头部 ---------- */
+  .hero{text-align:center;margin-bottom:30px;}
+  .badge{
+    display:inline-block;
+    font-size:11.5px;font-weight:700;letter-spacing:.6px;
+    color:#c2410c;background:#fff4ec;border:1px solid #ffe0c7;
+    padding:4px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  .hero h1{
+    margin:0;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.2;
+  }
+  .hero-sub{margin:9px 0 0;font-size:13.5px;color:var(--muted);}
+
+  /* ---------- 卡片网格 ---------- */
+  .tools{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;
+  }
+
+  .tool{
+    position:relative;
+    display:flex;flex-direction:column;gap:14px;
+    padding:22px 22px 20px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    text-decoration:none;
+    color:inherit;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 24px -18px rgba(16,24,40,.22);
+    transition:transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s, border-color .22s;
+    animation:rise .55s cubic-bezier(.22,1,.36,1) backwards;
+  }
+  .tool:nth-of-type(1){animation-delay:.06s;}
+  .tool:nth-of-type(2){animation-delay:.15s;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+  .tool > *{position:relative;z-index:1;}
+
+  .tool::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg, var(--c1), var(--c2));
+    z-index:0;
+  }
+  .tool::after{
+    content:"";position:absolute;right:-46px;top:-56px;width:160px;height:160px;
+    border-radius:50%;z-index:0;opacity:.55;
+    background:radial-gradient(circle, var(--glow), transparent 68%);
+    transition:opacity .25s;
+  }
+  .tool:hover{
+    transform:translateY(-4px);
+    border-color:#dfe4ef;
+    box-shadow:0 2px 4px rgba(16,24,40,.05), 0 24px 42px -22px rgba(16,24,40,.32);
+  }
+  .tool:hover::after{opacity:.9;}
+  .tool:focus-visible{outline:2px solid var(--c2);outline-offset:3px;}
+
+  /* 主题色 */
+  .tool--1688{--c1:#ff9248;--c2:#ff6a00;--soft:#fff4ec;--ink:#c2410c;--glow:rgba(255,106,0,.32);}
+  .tool--cross{--c1:#7c93fb;--c2:#4f6ef7;--soft:#eef1fe;--ink:#3145b8;--glow:rgba(79,110,247,.30);}
+
+  /* 卡片头部 */
+  .tool-head{display:flex;align-items:center;gap:13px;}
+  .tool-icon{
+    width:46px;height:46px;flex:none;border-radius:14px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg, var(--c1), var(--c2));
+    color:#fff;font-weight:800;font-size:16px;letter-spacing:-.5px;
+  }
+  .tool--1688 .tool-icon{box-shadow:0 10px 22px -9px rgba(255,106,0,.65);}
+  .tool--cross .tool-icon{box-shadow:0 10px 22px -9px rgba(79,110,247,.6);}
+
+  .tool-title{min-width:0;}
+  .tool-title h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.4px;}
+  .tool-title p{margin:3px 0 0;font-size:12px;color:var(--muted);}
+
+  .arrow{
+    margin-left:auto;font-size:18px;line-height:1;color:#c3cad6;
+    transition:transform .2s, color .2s;
+  }
+  .tool:hover .arrow{color:var(--ink);transform:translateX(4px);}
+
+  /* 描述 */
+  .tool-desc{margin:0;font-size:13px;line-height:1.68;color:#5b6472;}
+
+  /* 标签 */
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;}
+  .tags li{
+    font-size:11.5px;font-weight:700;color:var(--ink);
+    background:var(--soft);
+    padding:3.5px 10px;border-radius:999px;white-space:nowrap;
+  }
+
+  /* 按钮 */
+  .cta{
+    margin-top:auto;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    height:42px;border-radius:12px;
+    background:linear-gradient(135deg, var(--c1), var(--c2));
+    color:#fff;font-size:13px;font-weight:700;letter-spacing:.2px;
+    transition:filter .18s;
+  }
+  .tool--1688 .cta{box-shadow:0 12px 22px -14px rgba(255,106,0,.95);}
+  .tool--cross .cta{box-shadow:0 12px 22px -14px rgba(79,110,247,.95);}
+  .tool:hover .cta{filter:brightness(1.05);}
+
+  /* ---------- 页脚 ---------- */
+  .foot{margin-top:26px;text-align:center;}
+  .foot p{margin:0;font-size:12px;color:#98a2b3;line-height:1.7;}
+
+  /* ---------- 移动端 ---------- */
+  @media (max-width:640px){
+    .app{padding:32px 14px 36px;}
+    .hero h1{font-size:24px;}
+    .hero-sub{font-size:12.5px;}
+    .tools{gap:13px;}
+    .tool{padding:18px 17px 16px;border-radius:16px;}
+    .tool-icon{width:42px;height:42px;font-size:15px;border-radius:13px;}
+    .tool-title h2{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="hero">
+    <span class="badge">电商 · 跨境 · 利润核算</span>
+    <h1>利润计算工具箱</h1>
+    <p class="hero-sub">两个专用计算器，选一个开始算账</p>
+  </header>
+
+  <main class="tools">
+
+    <!-- 1688 计算器 -->
+    <a class="tool tool--1688" href="1688计算器.html">
+      <div class="tool-head">
+        <span class="tool-icon">16</span>
+        <div class="tool-title">
+          <h2>1688 利润计算器</h2>
+          <p>多商品批量核算</p>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+      <p class="tool-desc">
+        按成交价、Plus 会员折扣、平台扣点、票税与运费逐项拆解，
+        多件商品一屏算清真实利润。
+      </p>
+      <ul class="tags">
+        <li>多商品批量</li>
+        <li>Plus 折扣</li>
+        <li>扣点方案</li>
+        <li>票税</li>
+        <li>CSV 导出</li>
+      </ul>
+      <span class="cta">进入 1688 计算器</span>
+    </a>
+
+    <!-- 跨境计算器 -->
+    <a class="tool tool--cross" href="跨境计算器.html">
+      <div class="tool-head">
+        <span class="tool-icon">跨</span>
+        <div class="tool-title">
+          <h2>跨境利润计算器</h2>
+          <p>实时汇率 · 多币种核算</p>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+      <p class="tool-desc">
+        自动获取实时汇率，前台价、平台核价、补贴、物流与操作费按币种折算，
+        一眼看清净利润。
+      </p>
+      <ul class="tags">
+        <li>实时汇率</li>
+        <li>多币种</li>
+        <li>平台补贴</li>
+        <li>费用分摊</li>
+        <li>利润拆解</li>
+      </ul>
+      <span class="cta">进入跨境计算器</span>
+    </a>
+
+  </main>
+
+  <footer class="foot">
+    <p>提示：请把本页与两个计算器文件放在同一文件夹，点击卡片即可跳转。</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
