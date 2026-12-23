@@ -17,6 +17,18 @@
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:24px 18px 56px;font-size:13.5px}
   .page{max-width:1080px;margin:0 auto}
 
+  /* 返回工具箱 */
+  .back-home{
+    display:inline-flex;align-items:center;gap:5px;
+    height:34px;padding:0 13px;margin-bottom:14px;
+    border-radius:10px;
+    background:#fff;border:1px solid var(--line);color:var(--text2);
+    font-size:12.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 1px 2px rgba(20,30,50,.05);
+    transition:all .16s;font-family:inherit;
+  }
+  .back-home:hover{background:#eef1f8;border-color:#d5ddea;color:var(--text)}
+
   header{margin-bottom:16px}
   h1{font-size:20px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
   .sub{font-size:12.5px;color:var(--text2);margin:0}
@@ -26,7 +38,6 @@
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
 
-  /* 汇率条：一行，只一个币种下拉 */
   .fx-bar{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text2);flex-wrap:wrap;background:#f8fafd;border:1px solid var(--line);border-radius:11px;padding:11px 14px;margin-bottom:14px}
   .fx-bar b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
   .fx-bar select{width:auto;height:32px;padding:0 8px;font-size:12.5px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);cursor:pointer;outline:none;transition:border-color .15s}
@@ -45,7 +56,6 @@
   .fx-status.err{color:var(--red)}
   .fx-status.load{color:var(--text2)}
 
-  /* 展开网格 */
   .fx-grid-wrap{flex-basis:100%;width:100%;max-height:0;overflow:hidden;transition:max-height .3s ease}
   .fx-bar.open .fx-grid-wrap{max-height:600px}
   .fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:7px;padding-top:10px}
@@ -56,7 +66,6 @@
   .fx-item .v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text)}
   .fx-empty{font-size:12px;color:#9aa6b8;padding:8px 0 0}
 
-  /* 输入 */
   .inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
   @media (max-width:560px){.inputs{grid-template-columns:1fr}}
   .field{min-width:0}
@@ -75,14 +84,12 @@
   .cur-sel:hover{background:#e4e9f3}
   .cur-sel:focus{box-shadow:0 0 0 2.5px rgba(79,110,247,.16)}
 
-  /* Hero */
   .hero{background:linear-gradient(150deg,#202a3d 0%,#121a29 100%);border-radius:var(--radius);padding:22px 24px 20px;color:#fff;margin-bottom:14px}
   .hero .label{font-size:12px;color:#9aa7ba;letter-spacing:.03em;margin-bottom:6px}
   .hero .big{font-size:36px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
   .hero .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:#c3ccdb}
   .hero .meta b{color:#fff;font-weight:650}
 
-  /* 状态卡 */
   .chip-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
   .chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;box-shadow:var(--shadow);min-width:0}
   .chip-k{font-size:11px;color:var(--text2);font-weight:560;margin-bottom:3px}
@@ -93,7 +100,6 @@
   .chip.on .chip-sub{color:#0a6e4d}
   .chip.off .chip-v{color:#8b9aab}
 
-  /* 明细 */
   .bd{font-size:13px}
   .bd-title{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);margin-bottom:4px}
   .bd-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);gap:10px}
@@ -111,6 +117,8 @@
 <body>
 <div class="page">
 
+  <a href="index.html" class="back-home">← 返回工具箱</a>
+
   <header>
     <h1>跨境利润计算器</h1>
     <p class="sub">汇率自动获取 · 每个动态币种可独立选择 · 运费/操作费/分摊按订单一次</p>
@@ -118,7 +126,6 @@
 
   <div class="wrap">
 
-    <!-- 左栏：汇率条（一行，一个下拉）+ 输入 -->
     <div>
       <div class="fx-bar" id="fxBar">
         <span>币种</span>
@@ -207,7 +214,6 @@
       </div>
     </div>
 
-    <!-- 右栏：结果 -->
     <div>
       <div class="hero">
         <div class="label">预计净利润（全部订单）</div>
@@ -351,7 +357,6 @@
     out.unifiedRate.textContent = exchangeRates ? rateOf(c).toFixed(4) : '—';
   }
 
-  // 网格以当前币种为基准：1 当前币种 = ? 各币种；人民币固定第一项高亮
   function renderFxGrid(){
     if (!exchangeRates) {
       out.fxGrid.innerHTML = '<div class="fx-empty">汇率获取中…</div>';
@@ -464,7 +469,6 @@
     out.warnBox.innerHTML = warnings.length ? '⚠ ' + warnings.join(' ') : '';
   }
 
-  // 唯一币种下拉：同步所有动态货币字段；展开时网格基准随之切换
   els.currency.addEventListener('change', function(){
     const c = this.value;
     CUR_IDS.forEach(id => { $(id).value = c; });
